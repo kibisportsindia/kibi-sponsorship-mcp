@@ -1,0 +1,79 @@
+# KIBI Sports Sponsorship Discovery (MCP server)
+
+India's first sports sponsorship MCP for brands. Describe a campaign to your AI assistant and get a ranked shortlist of Indian athletes, leagues, events, venues and sports organisations to sponsor.
+
+- **Endpoint:** `https://mcp.kibisports.com/mcp` (Streamable HTTP)
+- **Sign-in:** OAuth 2.1 (authorization code with PKCE, dynamic client registration) or an API key
+- **Product page and pricing:** https://www.kibisports.com/sponsorship-mcp
+- **Official MCP registry name:** `com.kibisports/sponsorship-discovery`
+
+KIBI Sports is a platform for sport that brings athletes, academies, institutions and brands onto one network.
+
+This is a hosted server. There is nothing to install or run: you connect your AI client to the endpoint.
+
+## Connect
+
+### Claude (web, desktop) and ChatGPT
+
+Add a custom connector, paste `https://mcp.kibisports.com/mcp`, and sign in when asked.
+
+### Claude Code
+
+```bash
+claude mcp add --transport http kibi-sponsorship https://mcp.kibisports.com/mcp
+```
+
+### Cursor, VS Code and other clients that read an MCP config file
+
+```json
+{
+  "mcpServers": {
+    "kibi-sponsorship": {
+      "url": "https://mcp.kibisports.com/mcp"
+    }
+  }
+}
+```
+
+### With an API key
+
+If your client cannot do OAuth, send a key in the header:
+
+```
+Authorization: Bearer <your key>
+```
+
+Request a key from sponsorship@kibisports.org.
+
+## Tools
+
+| Tool | What it does |
+|---|---|
+| `kibi_match_brief` | Match a brand brief to properties. Start here. |
+| `kibi_search_properties` | Search sponsorable properties by sport, place, level and type |
+| `kibi_get_property` | Get a property profile |
+| `kibi_compare_properties` | Compare properties side by side |
+| `kibi_list_facets` | List coverage by sport, state, city, level and type |
+| `kibi_get_brief_options` | Get the vocabulary a sponsorship brief uses |
+| `kibi_submit_brief` | Submit a sponsorship brief to KIBI's matchmaker |
+| `kibi_get_recommendations` | Get matchmaker recommendations for a brief |
+| `kibi_request_introduction` | Request an introduction through KIBI |
+| `kibi_request_recommended_introduction` | Request an introduction to an asset the matchmaker recommended |
+
+Prompt: `kibi_sponsorship_shortlist` builds a sponsorship shortlist step by step.
+
+## Example prompts
+
+- "I run a sports nutrition brand. Find football properties in Bengaluru for a budget of Rs 2 lakh."
+- "Compare the top three leagues you found by audience and price."
+- "Which sports and cities does KIBI cover in Maharashtra?"
+
+## Data and privacy
+
+Free access shows first names only for individual athletes. Full names and introductions go through KIBI's sponsorship desk. The server does not hand out personal contact details.
+
+## Support
+
+sponsorship@kibisports.org · https://www.kibisports.com/sponsorship-mcp
+
+KHELEGA INDIA TO BADHEGA INDIA

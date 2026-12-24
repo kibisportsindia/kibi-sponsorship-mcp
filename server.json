@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.kibisports/sponsorship-discovery",
+  "title": "KIBI Sports Sponsorship Discovery",
+  "description": "India's first sports sponsorship MCP for brands: ranked shortlists of athletes, leagues, venues.",
+  "version": "0.1.1",
+  "websiteUrl": "https://www.kibisports.com/sponsorship-mcp",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.kibisports.com/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Optional static sign-in: 'Bearer <key>'. Keys are issued on request by sponsorship@kibisports.org. Clients that support OAuth 2.1 can sign in instead (authorization code with PKCE, dynamic client registration).",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}
