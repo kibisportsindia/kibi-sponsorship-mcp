@@ -4,6 +4,7 @@ India's first sports sponsorship MCP for brands. Describe a campaign to your AI 
 
 - **Endpoint:** `https://mcp.kibisports.com/mcp` (Streamable HTTP)
 - **Sign-in:** OAuth 2.1 (authorization code with PKCE, dynamic client registration) or an API key
+- **Free to start:** brands sign in with a work email and a six-digit code. No key and no card.
 - **Product page and pricing:** https://www.kibisports.com/sponsorship-mcp
 - **Official MCP registry name:** `com.kibisports/sponsorship-discovery`
 
@@ -16,6 +17,10 @@ This is a hosted server. There is nothing to install or run: you connect your AI
 ### Claude (web, desktop) and ChatGPT
 
 Add a custom connector, paste `https://mcp.kibisports.com/mcp`, and sign in when asked.
+
+### Signing in
+
+When your client opens the KIBI sign-in page, enter your work email, then the six-digit code we email you. That puts you on the free brand plan. Personal addresses such as Gmail are not accepted. If KIBI issued you an access key, paste it on the same page instead.
 
 ### Claude Code
 
@@ -43,7 +48,7 @@ If your client cannot do OAuth, send a key in the header:
 Authorization: Bearer <your key>
 ```
 
-Request a key from sponsorship@kibisports.org.
+Keys are issued to agencies and enterprise customers: write to sponsorship@kibisports.org.
 
 ## Tools
 
