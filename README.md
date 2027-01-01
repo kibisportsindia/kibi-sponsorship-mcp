@@ -14,9 +14,27 @@ This is a hosted server. There is nothing to install or run: you connect your AI
 
 ## Connect
 
-### Claude (web, desktop) and ChatGPT
+### Claude (web and desktop apps)
 
-Add a custom connector, paste `https://mcp.kibisports.com/mcp`, and sign in when asked.
+1. Open **Customize**, then **Connectors** (claude.ai/customize/connectors).
+2. Select **+ Add**, then **Add custom connector**.
+3. Paste `https://mcp.kibisports.com/mcp` and select **Continue**.
+4. Leave the sign-in method on OAuth and select **Add**.
+5. Select **Connect** and sign in with your work email and the six-digit code.
+
+On Team and Enterprise plans an Owner adds the connector under Organization settings, Connectors.
+
+### ChatGPT (Business, Enterprise and Edu workspaces, on the web)
+
+1. Open **Plugins**.
+2. Select the plus button, then **Add custom MCP server**.
+3. Enter a name, for example KIBI Sponsorship, and paste `https://mcp.kibisports.com/mcp` as the connection address.
+4. Set up authentication (choose OAuth if asked), tick **I understand and want to continue**, then select **Create as a plugin**.
+5. Sign in with your work email and the six-digit code.
+
+### First thing to ask
+
+"Cricket campaign in Mumbai, awareness, budget Rs 1 to 3 lakh. Who should we sponsor?"
 
 ### Signing in
 
