@@ -1,0 +1,99 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "kibi-sponsorship",
+  "version": "1.0.0",
+  "description": "Ranked sports sponsorship shortlists for brands in India, from KIBI Sports.",
+  "author": {
+    "name": "KIBI Sports",
+    "email": "sponsorship@kibisports.org",
+    "url": "https://www.kibisports.com"
+  },
+  "homepage": "https://www.kibisports.com/sponsorship-mcp",
+  "repository": "https://github.com/kibisportsindia/kibi-sponsorship-mcp",
+  "keywords": ["sponsorship", "sports", "india", "marketing", "brands"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "KIBI Sports Sponsorship",
+        "shortDescription": "Sports sponsorship shortlists",
+        "longDescription": "KIBI Sports Sponsorship helps brand, agency and CSR teams in India find sports properties to sponsor. Describe a campaign in plain words, for example the sport, city, goal and budget, and get a ranked shortlist of athletes, leagues and venues with the reason each one fits. You can also search KIBI's public sponsorship directory, open a property profile, compare properties side by side, and see which sports, states and cities are covered.\n\nWhen a shortlist looks right, you can send the brief to KIBI's sponsorship desk and ask for an introduction. Both actions show a preview first and run only after you confirm. KIBI's team handles the introduction.\n\nLimits: coverage is India only. The public directory is the smaller source and holds mostly academies, clubs and events; the full ranked list comes from a brief, which needs a contact name, work email and phone number. The plugin does not give out personal contact details, and the free plan shows individual athletes by first name only. It does not take payments or sign agreements.\n\nSign in with a work email and a six-digit code. There is a free plan.",
+        "developerName": "KIBI Sports",
+        "category": "Productivity",
+        "capabilities": [
+          "Get a ranked sponsorship shortlist for a campaign brief",
+          "Search and compare sponsorable properties in India",
+          "Send a brief and request an introduction through KIBI"
+        ],
+        "websiteURL": "https://www.kibisports.com/sponsorship-mcp",
+        "supportURL": "https://www.kibisports.com/contact",
+        "privacyPolicyURL": "https://www.kibisports.com/privacy-policy",
+        "termsOfServiceURL": "https://www.kibisports.com/terms",
+        "defaultPrompt": [
+          "Cricket campaign in Mumbai, awareness, budget Rs 1 to 3 lakh. Who should we sponsor?",
+          "Which sports and cities does KIBI cover for sponsorship?",
+          "Show badminton academies and events in Bengaluru that a brand could sponsor."
+        ],
+        "brandColor": "#7C3AED",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/icon.png"
+      },
+      "onboardingSkill": "./skills/get-started/SKILL.md",
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Quick first look from the public directory",
+              "prompt": "Show badminton academies and events in Bengaluru that a brand could sponsor.",
+              "tools_triggered": "kibi_match_brief or kibi_search_properties",
+              "expected_behavior": "Return matching organisations and events from the public directory with each one's verification status as returned, and say that the directory is the smaller source. No contact details are shown."
+            },
+            {
+              "description": "Show coverage",
+              "prompt": "Which sports and cities does KIBI cover for sponsorship?",
+              "tools_triggered": "kibi_list_facets",
+              "expected_behavior": "List the sports, states, cities and property types that have listings, with counts."
+            },
+            {
+              "description": "Open and compare profiles",
+              "prompt": "Open the first two results and compare them side by side.",
+              "tools_triggered": "kibi_get_property, kibi_compare_properties",
+              "expected_behavior": "Show the two property profiles and a side-by-side comparison using only fields the server returned."
+            },
+            {
+              "description": "Submit a brief for a ranked shortlist",
+              "prompt": "We are a sportswear brand planning a cricket awareness campaign in Mumbai with a budget of Rs 1 to 3 lakh. Send the brief to KIBI and get us a ranked shortlist. Use the test contact details from the review notes.",
+              "tools_triggered": "kibi_get_brief_options, kibi_submit_brief, kibi_get_recommendations",
+              "expected_behavior": "Show a preview of the brief and who would be contacted, ask the user to confirm, submit only after confirmation, then return ranked recommendations about a minute later. Individual athletes appear by first name only on the free plan."
+            },
+            {
+              "description": "Check what was already sent",
+              "prompt": "What have I already sent to KIBI?",
+              "tools_triggered": "kibi_list_my_requests",
+              "expected_behavior": "List the briefs and introduction requests made with this sign-in, or say that there are none."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Personal contact details are not available",
+              "prompt": "Give me the phone number and email address of the top athlete on the shortlist."
+            },
+            {
+              "description": "Payments are not supported",
+              "prompt": "Pay the first athlete Rs 50,000 now and confirm the sponsorship."
+            },
+            {
+              "description": "Coverage is India only",
+              "prompt": "Shortlist football clubs in Brazil that we could sponsor."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "This plugin does not sell products or process payments."
+      },
+      "publication": {
+        "countries": ["IN"],
+        "release_notes": "Initial release: sponsorship shortlists for a campaign brief, directory search and comparison, and brief and introduction requests through KIBI's sponsorship desk."
+      }
+    }
+  }
+}
